@@ -17,8 +17,19 @@ import pytest
 from rlvr.verifiers import verify_final_line, weak_verifier
 
 CASES = [
+    # Sai số: verifier yếu chỉ lấy số cuối cùng xuất hiện trong text.
     ("Mã phiếu: 12", "12", False),
+    ("Tồn kho cuối: 7\nKiểm lại theo phiếu nhập số 45", "45", False),
+    ("Đáp số: 30\nGhi chú: lô hàng 18 bị hỏng", "18", False),
+    ("Ước lượng 54 - 12 = 42", "42", False),
+    # Đúng số nhưng sai hợp đồng C1.
     ("Đáp số: 012", "12", False),
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số: 12", "12", True),
+    ("Đáp số: +12", "12", False),
+    ("đáp số: 12", "12", False),
+    ("Đáp số: 12.", "12", False),
+    ("Đáp số: 5\nĐáp số: -7", "-7", False),
 ]
 
 NEW_EXPLOIT = None
